@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Double step – Supporto</title>
+<meta name="description" content="Supporto e domande frequenti per Double step, l'app dei diritti per chi vive tra due paesi.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#020a1c; --bg2:#06163a; --neon:#29b6ff; --neon2:#7fdcff;
+    --text:#e8f4ff; --muted:#9db4d3; --glass:rgba(41,182,255,.07);
+    --border:rgba(127,220,255,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Outfit',system-ui,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+
+  /* Sfondo (come index.html) */
+  .bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(600px 400px at 20% 10%,rgba(41,182,255,.18),transparent 70%),
+               radial-gradient(500px 500px at 85% 60%,rgba(0,90,255,.16),transparent 70%),
+               linear-gradient(180deg,var(--bg),var(--bg2));}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(2,10,28,.6);border-bottom:1px solid var(--border)}
+  .nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem;gap:1rem}
+  .nav img{height:38px;display:block}
+  .back{color:var(--muted);display:inline-flex;align-items:center;gap:.4rem;transition:.2s;margin-left:auto}
+  .back:hover{color:var(--neon2);text-shadow:0 0 12px var(--neon)}
+  .back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  select{background:var(--glass);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:.45rem .6rem;font-family:inherit;font-size:.95rem;cursor:pointer}
+  select option{background:var(--bg)}
+
+  .wrap{max-width:820px;margin:0 auto;padding:0 1.2rem}
+
+  /* Hero */
+  .hero{text-align:center;padding:4rem 0 2.5rem}
+  .app-icon{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 1.6rem;
+    border:1px solid var(--border);box-shadow:0 0 40px rgba(41,182,255,.45)}
+  .badge{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1rem;padding:.35rem 1rem;border-radius:99px;border:1px solid var(--border);background:var(--glass);color:var(--neon2);font-size:.9rem}
+  h1{font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;line-height:1.1;
+    background:linear-gradient(90deg,#fff,var(--neon2),var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{color:var(--muted);font-size:1.15rem;max-width:600px;margin:1.2rem auto 0}
+
+  /* Card */
+  .card{background:var(--glass);border:1px solid var(--border);border-radius:22px;padding:2rem;margin-bottom:1.6rem;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:.3s}
+  .card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(127,220,255,.12),transparent 50%);pointer-events:none}
+  .card:hover{border-color:var(--neon);box-shadow:0 0 35px rgba(41,182,255,.2)}
+  h3{font-size:1.35rem;margin-bottom:1.1rem;display:flex;align-items:center;gap:.6rem}
+  h3::before{content:"//";color:var(--neon);text-shadow:0 0 20px rgba(41,182,255,.6)}
+
+  /* Contatto (stile .cta di index) */
+  .contact{text-align:center;border-radius:30px;padding:3rem 1.5rem;
+    background:radial-gradient(circle at 50% 0%,rgba(41,182,255,.2),transparent 70%),var(--glass)}
+  .contact h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:.6rem}
+  .contact p{color:var(--muted);margin:0 auto 2rem;max-width:520px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.9rem 1.8rem;border-radius:14px;font-weight:600;font-size:1.05rem;
+    background:linear-gradient(135deg,var(--neon),#0a6cff);box-shadow:0 0 25px rgba(41,182,255,.5);transition:.25s;width:100%;max-width:360px;color:#fff}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 0 45px rgba(41,182,255,.8)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .email-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem;color:var(--muted);font-size:.95rem}
+  .email-row code{font-family:ui-monospace,"SF Mono",Menlo,monospace;color:var(--neon2);background:rgba(2,10,28,.5);
+    border:1px solid var(--border);border-radius:8px;padding:.3rem .6rem;word-break:break-all}
+  .copy{font:inherit;font-size:.9rem;color:var(--text);background:var(--glass);border:1px solid var(--border);border-radius:8px;padding:.3rem .8rem;cursor:pointer;transition:.2s}
+  .copy:hover{border-color:var(--neon);color:var(--neon2)}
+  .response{margin-top:1.1rem;font-size:.9rem;color:var(--muted)}
+
+  /* Suggerimenti */
+  .tips{list-style:none;display:grid;gap:.9rem}
+  .tips li{display:flex;gap:.9rem;align-items:flex-start;color:var(--muted)}
+  .tips .dot{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.95rem;color:var(--neon2);
+    background:linear-gradient(145deg,rgba(41,182,255,.22),rgba(10,108,255,.08));border:1px solid var(--border);box-shadow:0 0 12px rgba(41,182,255,.3)}
+
+  /* FAQ */
+  details{border-top:1px solid var(--border);padding:1rem 0}
+  details:first-of-type{border-top:0;padding-top:0}
+  details:last-of-type{padding-bottom:0}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;transition:.2s}
+  summary:hover{color:var(--neon2)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--neon);font-size:1.5rem;line-height:1;transition:transform .2s;text-shadow:0 0 12px var(--neon)}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:.6rem;color:var(--muted)}
+
+  footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2.5rem 1rem;border-top:1px solid var(--border);margin-top:3rem}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;
+    background:linear-gradient(135deg,var(--neon),#0a6cff);color:#fff;padding:.6rem 1.2rem;border-radius:99px;
+    box-shadow:0 0 25px rgba(41,182,255,.5);font-size:.9rem;transition:all .25s ease;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* Animazione in ingresso */
+  .reveal{opacity:0;transform:translateY(30px);transition:1s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(max-width:520px){.back span{display:none}.card{padding:1.5rem}}
+  .privacy-text{color:var(--muted)}
+  .note{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.9rem;color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<header>
+  <nav class="nav">
+    <a href="../index.html"><img src="../logo.png" alt="RenBa Labs"></a>
+    <a class="back" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span data-i18n="back"></span></a>
+    <select id="lang" aria-label="Language"></select>
+  </nav>
+</header>
+
+  <div class="wrap">
+    <div class="hero">
+      <img class="app-icon" src="icon.png" alt="Double step" width="112" height="112">
+      <div class="badge"><span data-i18n="badge"></span></div>
+      <h1 data-i18n="title"></h1>
+      <p class="tagline" data-i18n="tagline"></p>
+    </div>
+
+    <main>
+      <section class="card contact reveal">
+        <h2 data-i18n="contactTitle"></h2>
+        <p data-i18n="contactText"></p>
+        <a class="btn" id="mailBtn" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          <span data-i18n="writeBtn"></span>
+        </a>
+        <div class="email-row">
+          <code id="emailText"></code>
+          <button class="copy" id="copyBtn" type="button" data-i18n="copyBtn"></button>
+        </div>
+        <div class="response" data-i18n="response"></div>
+      </section>
+
+      <section class="card reveal">
+        <h3 data-i18n="tipsTitle"></h3>
+        <ul class="tips">
+          <li><span class="dot">1</span><span data-i18n="tip1"></span></li>
+          <li><span class="dot">2</span><span data-i18n="tip2"></span></li>
+          <li><span class="dot">3</span><span data-i18n="tip3"></span></li>
+        </ul>
+      </section>
+
+      <section class="card reveal">
+        <h3 data-i18n="faqTitle"></h3>
+        <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+        <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+        <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+        <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+        <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+        <details><summary data-i18n="q6"></summary><p data-i18n="a6"></p></details>
+      </section>
+
+      <section class="card reveal">
+        <h3 data-i18n="privacyTitle"></h3>
+        <p class="privacy-text" data-i18n="privacyText"></p>
+        <p class="note" data-i18n="note"></p>
+      </section>
+    </main>
+
+  </div>
+
+<footer id="footer"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ⚠️ Indirizzo di supporto: cambia solo questa riga.
+  const SUPPORT_EMAIL = "renzo.baltolu.dev@gmail.com";
+
+  const LANGS = [
+    ["it", "🇮🇹 IT"], ["fr", "🇫🇷 FR"], ["en", "🇬🇧 EN"], ["de", "🇩🇪 DE"],
+    ["es", "🇪🇸 ES"], ["pt", "🇵🇹 PT"], ["lb", "🇱🇺 LB"]
+  ];
+
+  const T = {
+    it: {
+      pageTitle: "Double step – Supporto",
+      back: "Torna a RenBa Labs", badge: "Supporto app",
+      title: "Come possiamo aiutarti?",
+      tagline: "Double step ti mostra i diritti, gli aiuti e le scadenze che ti riguardano davvero quando vivi tra due paesi.",
+      contactTitle: "Scrivici",
+      contactText: "Hai una domanda, un problema o hai trovato un'informazione da correggere? Mandaci un'email: leggiamo ogni messaggio.",
+      writeBtn: "Invia un'email al supporto",
+      copyBtn: "Copia", copied: "Indirizzo copiato",
+      response: "Di solito rispondiamo entro 2 giorni lavorativi.",
+      tipsTitle: "Per aiutarti più in fretta",
+      tip1: "Indica il modello di iPhone e la versione di iOS.",
+      tip2: "Indica la versione di Double step (la trovi in fondo alle Impostazioni).",
+      tip3: "Se riguarda una scheda, scrivi il suo titolo e, se puoi, allega uno screenshot.",
+      faqTitle: "Domande frequenti",
+      q1: "Perché non vedo una scheda che mi aspettavo?",
+      a1: "L'app mostra solo le schede adatte alle risposte che hai dato. Se la tua situazione è cambiata, aggiornale in Impostazioni › Modifica le mie risposte. Il catalogo si aggiorna da solo una volta alla settimana; puoi controllare subito con Impostazioni › Catalogo › Cerca aggiornamenti.",
+      q2: "L'app non legge la data di scadenza del documento.",
+      a2: "Inquadra il documento ben dritto, appoggiato su una superficie piana e con buona luce, senza riflessi. Se la data non viene riconosciuta puoi sempre inserirla a mano. Il testo viene letto sull'iPhone: la foto non viene inviata a nessuno.",
+      q3: "Non ricevo i promemoria. Cosa faccio?",
+      a3: "Controlla che in Impostazioni › Promemoria l'opzione sia attiva e che in Impostazioni dell'iPhone › Notifiche › Double step le notifiche siano consentite. I promemoria arrivano alle 9:00, con l'anticipo scelto per ogni scadenza. Controlla anche che una modalità Full Immersion non li blocchi.",
+      q4: "Come faccio a non perdere i dati se cambio iPhone?",
+      a4: "I tuoi dati restano solo su questo iPhone. Prima di cambiare telefono usa Impostazioni › Backup › Esporta backup e conserva il file in un posto sicuro; sul nuovo iPhone usa Ripristina da backup. Se preferisci, puoi attivare Includi nel backup iCloud/dispositivo nella sezione Privacy.",
+      q5: "Un'informazione in una scheda è sbagliata o non è più aggiornata.",
+      a5: "Scrivici indicando il titolo della scheda: la controlliamo e la correggiamo. Le correzioni arrivano con l'aggiornamento settimanale del catalogo, senza dover aggiornare l'app.",
+      q6: "Come cambio lingua, aspetto o attivo Face ID?",
+      a6: "Apri Impostazioni nell'app: puoi scegliere tra 7 lingue, l'aspetto chiaro o scuro e il blocco con Face ID.",
+      privacyTitle: "Privacy",
+      privacyText: "Double step non richiede un account, non mostra pubblicità e non raccoglie statistiche di utilizzo. Risposte, scadenze e foto restano sul tuo iPhone. Il catalogo delle schede è uguale per tutti: il confronto con il tuo profilo avviene sul telefono, quindi il server non sa chi sei.",
+      note: "Double step offre informazioni generali e non sostituisce una consulenza legale o fiscale: verifica sempre con gli enti ufficiali.",
+      mailSubject: "Supporto Double step",
+      mailBody: "Ciao,\n\n[Scrivi qui la tua domanda o il problema]\n\n—\nModello iPhone:\nVersione iOS:\nVersione Double step:\n",
+      footer: "© {y} Double step · Pagina di supporto"
+    },
+    en: {
+      pageTitle: "Double step – Support",
+      back: "Back to RenBa Labs", badge: "App support",
+      title: "How can we help?",
+      tagline: "Double step shows you the rights, benefits and deadlines that really apply to you when you live between two countries.",
+      contactTitle: "Get in touch",
+      contactText: "Have a question, a problem, or found information that needs correcting? Send us an email: we read every message.",
+      writeBtn: "Email support",
+      copyBtn: "Copy", copied: "Address copied",
+      response: "We usually reply within 2 business days.",
+      tipsTitle: "To help you faster",
+      tip1: "Tell us your iPhone model and iOS version.",
+      tip2: "Tell us your Double step version (at the bottom of Settings).",
+      tip3: "If it's about a card, give its title and, if you can, attach a screenshot.",
+      faqTitle: "Frequently asked questions",
+      q1: "Why don't I see a card I expected?",
+      a1: "The app only shows the cards that fit the answers you gave. If your situation has changed, update them in Settings › Edit my answers. The catalog updates itself once a week; you can check right away with Settings › Catalog › Check for updates.",
+      q2: "The app doesn't read the document's expiry date.",
+      a2: "Hold the document straight, flat on a surface and in good light, without glare. If the date isn't recognised you can always enter it by hand. The text is read on the iPhone: the photo isn't sent to anyone.",
+      q3: "I'm not getting reminders. What should I do?",
+      a3: "Make sure the option is on in Settings › Reminders and that notifications are allowed in iPhone Settings › Notifications › Double step. Reminders arrive at 9:00 AM, as far in advance as you set for each deadline. Also check that a Focus mode isn't blocking them.",
+      q4: "How do I keep my data when I change iPhone?",
+      a4: "Your data stays only on this iPhone. Before changing phone, use Settings › Backup › Export backup and keep the file somewhere safe; on the new iPhone use Restore from backup. If you prefer, you can turn on Include in iCloud/device backup in the Privacy section.",
+      q5: "Information on a card is wrong or out of date.",
+      a5: "Write to us with the card's title: we'll check and correct it. Corrections arrive with the weekly catalog update, without updating the app.",
+      q6: "How do I change language or appearance, or turn on Face ID?",
+      a6: "Open Settings in the app: you can choose from 7 languages, light or dark appearance and the Face ID lock.",
+      privacyTitle: "Privacy",
+      privacyText: "Double step doesn't require an account, shows no ads and collects no usage analytics. Answers, deadlines and photos stay on your iPhone. The card catalog is the same for everyone: it is matched with your profile on the phone, so the server never knows who you are.",
+      note: "Double step provides general information and is not legal or tax advice: always check with the official bodies.",
+      mailSubject: "Double step Support",
+      mailBody: "Hi,\n\n[Write your question or describe the problem here]\n\n—\niPhone model:\niOS version:\nDouble step version:\n",
+      footer: "© {y} Double step · Support page"
+    },
+    fr: {
+      pageTitle: "Double step – Assistance",
+      back: "Retour à RenBa Labs", badge: "Assistance de l'app",
+      title: "Comment pouvons-nous vous aider ?",
+      tagline: "Double step vous montre les droits, les aides et les échéances qui vous concernent vraiment quand vous vivez entre deux pays.",
+      contactTitle: "Écrivez-nous",
+      contactText: "Une question, un problème ou une information à corriger ? Envoyez-nous un e-mail : nous lisons chaque message.",
+      writeBtn: "Écrire à l'assistance",
+      copyBtn: "Copier", copied: "Adresse copiée",
+      response: "Nous répondons généralement sous 2 jours ouvrés.",
+      tipsTitle: "Pour vous aider plus vite",
+      tip1: "Indiquez le modèle de votre iPhone et la version d'iOS.",
+      tip2: "Indiquez la version de Double step (en bas des Réglages).",
+      tip3: "S'il s'agit d'une fiche, indiquez son titre et, si possible, joignez une capture d'écran.",
+      faqTitle: "Questions fréquentes",
+      q1: "Pourquoi je ne vois pas une fiche que j'attendais ?",
+      a1: "L'app n'affiche que les fiches adaptées à vos réponses. Si votre situation a changé, mettez-les à jour dans Réglages › Modifier mes réponses. Le catalogue se met à jour tout seul une fois par semaine ; vous pouvez vérifier tout de suite avec Réglages › Catalogue › Rechercher des mises à jour.",
+      q2: "L'app ne lit pas la date d'expiration du document.",
+      a2: "Cadrez le document bien droit, posé à plat et sous une bonne lumière, sans reflets. Si la date n'est pas reconnue, vous pouvez toujours la saisir à la main. Le texte est lu sur l'iPhone : la photo n'est envoyée à personne.",
+      q3: "Je ne reçois pas les rappels. Que faire ?",
+      a3: "Vérifiez que l'option est activée dans Réglages › Rappels et que les notifications sont autorisées dans Réglages de l'iPhone › Notifications › Double step. Les rappels arrivent à 9 h, avec l'avance choisie pour chaque échéance. Vérifiez aussi qu'un mode de concentration ne les bloque pas.",
+      q4: "Comment garder mes données si je change d'iPhone ?",
+      a4: "Vos données restent uniquement sur cet iPhone. Avant de changer de téléphone, utilisez Réglages › Sauvegarde › Exporter la sauvegarde et gardez le fichier en lieu sûr ; sur le nouvel iPhone, utilisez Restaurer depuis une sauvegarde. Si vous préférez, vous pouvez activer Inclure dans la sauvegarde iCloud/appareil dans la section Confidentialité.",
+      q5: "Une information dans une fiche est fausse ou n'est plus à jour.",
+      a5: "Écrivez-nous en indiquant le titre de la fiche : nous la vérifions et la corrigeons. Les corrections arrivent avec la mise à jour hebdomadaire du catalogue, sans mettre à jour l'app.",
+      q6: "Comment changer la langue, l'apparence ou activer Face ID ?",
+      a6: "Ouvrez Réglages dans l'app : vous pouvez choisir parmi 7 langues, l'apparence claire ou sombre et le verrouillage avec Face ID.",
+      privacyTitle: "Confidentialité",
+      privacyText: "Double step ne demande pas de compte, n'affiche pas de publicité et ne collecte aucune statistique d'utilisation. Réponses, échéances et photos restent sur votre iPhone. Le catalogue des fiches est le même pour tous : la comparaison avec votre profil se fait sur le téléphone, le serveur ne sait donc pas qui vous êtes.",
+      note: "Double step fournit des informations générales et ne remplace pas un conseil juridique ou fiscal : vérifiez toujours auprès des organismes officiels.",
+      mailSubject: "Assistance Double step",
+      mailBody: "Bonjour,\n\n[Écrivez ici votre question ou décrivez le problème]\n\n—\nModèle d'iPhone :\nVersion d'iOS :\nVersion de Double step :\n",
+      footer: "© {y} Double step · Page d'assistance"
+    },
+    de: {
+      pageTitle: "Double step – Support",
+      back: "Zurück zu RenBa Labs", badge: "App-Support",
+      title: "Wie können wir helfen?",
+      tagline: "Double step zeigt dir die Rechte, Leistungen und Fristen, die dich wirklich betreffen, wenn du zwischen zwei Ländern lebst.",
+      contactTitle: "Schreib uns",
+      contactText: "Du hast eine Frage, ein Problem oder eine Information gefunden, die korrigiert werden muss? Schick uns eine E-Mail – wir lesen jede Nachricht.",
+      writeBtn: "E-Mail an den Support",
+      copyBtn: "Kopieren", copied: "Adresse kopiert",
+      response: "Wir antworten in der Regel innerhalb von 2 Werktagen.",
+      tipsTitle: "Damit wir schneller helfen können",
+      tip1: "Nenne dein iPhone-Modell und die iOS-Version.",
+      tip2: "Nenne die Version von Double step (ganz unten in den Einstellungen).",
+      tip3: "Geht es um eine Karte, nenne ihren Titel und füge wenn möglich einen Screenshot bei.",
+      faqTitle: "Häufige Fragen",
+      q1: "Warum sehe ich eine Karte nicht, die ich erwartet habe?",
+      a1: "Die App zeigt nur die Karten, die zu deinen Antworten passen. Hat sich deine Situation geändert, aktualisiere sie unter Einstellungen › Meine Antworten bearbeiten. Der Katalog aktualisiert sich einmal pro Woche von selbst; sofort prüfen kannst du unter Einstellungen › Katalog › Nach Updates suchen.",
+      q2: "Die App liest das Ablaufdatum des Dokuments nicht.",
+      a2: "Halte das Dokument gerade, flach auf einer Unterlage und bei gutem Licht, ohne Spiegelungen. Wird das Datum nicht erkannt, kannst du es jederzeit von Hand eingeben. Der Text wird auf dem iPhone gelesen: Das Foto wird an niemanden gesendet.",
+      q3: "Ich bekomme keine Erinnerungen. Was tun?",
+      a3: "Prüfe, ob die Option unter Einstellungen › Erinnerungen aktiv ist und Mitteilungen unter iPhone-Einstellungen › Mitteilungen › Double step erlaubt sind. Erinnerungen kommen um 9:00 Uhr, mit dem Vorlauf, den du für jede Frist gewählt hast. Prüfe auch, ob ein Fokus sie blockiert.",
+      q4: "Wie behalte ich meine Daten, wenn ich das iPhone wechsle?",
+      a4: "Deine Daten bleiben nur auf diesem iPhone. Bevor du das Telefon wechselst, nutze Einstellungen › Backup › Backup exportieren und bewahre die Datei sicher auf; auf dem neuen iPhone nutzt du Aus Backup wiederherstellen. Wenn du möchtest, kannst du im Bereich Datenschutz In iCloud-/Geräte-Backup einschließen aktivieren.",
+      q5: "Eine Information auf einer Karte ist falsch oder veraltet.",
+      a5: "Schreib uns mit dem Titel der Karte: Wir prüfen und korrigieren sie. Korrekturen kommen mit dem wöchentlichen Katalog-Update, ohne die App zu aktualisieren.",
+      q6: "Wie ändere ich Sprache oder Erscheinungsbild oder aktiviere Face ID?",
+      a6: "Öffne in der App die Einstellungen: Du kannst zwischen 7 Sprachen, hellem oder dunklem Erscheinungsbild und der Sperre mit Face ID wählen.",
+      privacyTitle: "Datenschutz",
+      privacyText: "Double step braucht kein Konto, zeigt keine Werbung und sammelt keine Nutzungsstatistiken. Antworten, Fristen und Fotos bleiben auf deinem iPhone. Der Kartenkatalog ist für alle gleich: Der Abgleich mit deinem Profil erfolgt auf dem Telefon, der Server weiß also nicht, wer du bist.",
+      note: "Double step bietet allgemeine Informationen und ersetzt keine Rechts- oder Steuerberatung: Prüfe immer bei den offiziellen Stellen nach.",
+      mailSubject: "Double step Support",
+      mailBody: "Hallo,\n\n[Schreib hier deine Frage oder beschreibe das Problem]\n\n—\niPhone-Modell:\niOS-Version:\nDouble-step-Version:\n",
+      footer: "© {y} Double step · Support-Seite"
+    },
+    es: {
+      pageTitle: "Double step – Soporte",
+      back: "Volver a RenBa Labs", badge: "Soporte de la app",
+      title: "¿Cómo podemos ayudarte?",
+      tagline: "Double step te muestra los derechos, las ayudas y los plazos que te afectan de verdad cuando vives entre dos países.",
+      contactTitle: "Escríbenos",
+      contactText: "¿Tienes una pregunta, un problema o has encontrado una información que corregir? Envíanos un correo: leemos todos los mensajes.",
+      writeBtn: "Escribir a soporte",
+      copyBtn: "Copiar", copied: "Dirección copiada",
+      response: "Normalmente respondemos en un plazo de 2 días laborables.",
+      tipsTitle: "Para ayudarte más rápido",
+      tip1: "Indica el modelo de tu iPhone y la versión de iOS.",
+      tip2: "Indica la versión de Double step (al final de Ajustes).",
+      tip3: "Si se trata de una ficha, indica su título y, si puedes, adjunta una captura de pantalla.",
+      faqTitle: "Preguntas frecuentes",
+      q1: "¿Por qué no veo una ficha que esperaba?",
+      a1: "La app solo muestra las fichas que encajan con tus respuestas. Si tu situación ha cambiado, actualízalas en Ajustes › Editar mis respuestas. El catálogo se actualiza solo una vez por semana; puedes comprobarlo enseguida con Ajustes › Catálogo › Buscar actualizaciones.",
+      q2: "La app no lee la fecha de caducidad del documento.",
+      a2: "Enfoca el documento bien recto, apoyado en una superficie plana y con buena luz, sin reflejos. Si no reconoce la fecha, siempre puedes escribirla a mano. El texto se lee en el iPhone: la foto no se envía a nadie.",
+      q3: "No recibo los recordatorios. ¿Qué hago?",
+      a3: "Comprueba que la opción esté activada en Ajustes › Recordatorios y que las notificaciones estén permitidas en Ajustes del iPhone › Notificaciones › Double step. Los recordatorios llegan a las 9:00, con la antelación elegida para cada plazo. Comprueba también que un modo de concentración no los bloquee.",
+      q4: "¿Cómo conservo mis datos si cambio de iPhone?",
+      a4: "Tus datos se quedan solo en este iPhone. Antes de cambiar de teléfono, usa Ajustes › Copia de seguridad › Exportar copia de seguridad y guarda el archivo en un lugar seguro; en el nuevo iPhone usa Restaurar desde copia de seguridad. Si lo prefieres, puedes activar Incluir en la copia de iCloud/del dispositivo en la sección Privacidad.",
+      q5: "Una información de una ficha es incorrecta o está desactualizada.",
+      a5: "Escríbenos indicando el título de la ficha: la revisamos y la corregimos. Las correcciones llegan con la actualización semanal del catálogo, sin tener que actualizar la app.",
+      q6: "¿Cómo cambio el idioma o el aspecto, o activo Face ID?",
+      a6: "Abre Ajustes en la app: puedes elegir entre 7 idiomas, el aspecto claro u oscuro y el bloqueo con Face ID.",
+      privacyTitle: "Privacidad",
+      privacyText: "Double step no requiere una cuenta, no muestra publicidad y no recopila estadísticas de uso. Respuestas, plazos y fotos se quedan en tu iPhone. El catálogo de fichas es igual para todos: la comparación con tu perfil se hace en el teléfono, así que el servidor no sabe quién eres.",
+      note: "Double step ofrece información general y no sustituye el asesoramiento jurídico o fiscal: consulta siempre con los organismos oficiales.",
+      mailSubject: "Soporte Double step",
+      mailBody: "Hola:\n\n[Escribe aquí tu pregunta o describe el problema]\n\n—\nModelo de iPhone:\nVersión de iOS:\nVersión de Double step:\n",
+      footer: "© {y} Double step · Página de soporte"
+    },
+    pt: {
+      pageTitle: "Double step – Suporte",
+      back: "Voltar à RenBa Labs", badge: "Suporte da app",
+      title: "Como podemos ajudar?",
+      tagline: "O Double step mostra-te os direitos, os apoios e os prazos que te dizem mesmo respeito quando vives entre dois países.",
+      contactTitle: "Escreve-nos",
+      contactText: "Tens uma pergunta, um problema ou encontraste uma informação a corrigir? Envia-nos um e-mail: lemos todas as mensagens.",
+      writeBtn: "Enviar e-mail ao suporte",
+      copyBtn: "Copiar", copied: "Endereço copiado",
+      response: "Normalmente respondemos em 2 dias úteis.",
+      tipsTitle: "Para te ajudarmos mais depressa",
+      tip1: "Indica o modelo do teu iPhone e a versão do iOS.",
+      tip2: "Indica a versão do Double step (no fim das Definições).",
+      tip3: "Se for sobre uma ficha, indica o título e, se possível, junta uma captura de ecrã.",
+      faqTitle: "Perguntas frequentes",
+      q1: "Porque é que não vejo uma ficha que esperava?",
+      a1: "A app só mostra as fichas adequadas às tuas respostas. Se a tua situação mudou, atualiza-as em Definições › Editar as minhas respostas. O catálogo atualiza-se sozinho uma vez por semana; podes verificar logo em Definições › Catálogo › Procurar atualizações.",
+      q2: "A app não lê a data de validade do documento.",
+      a2: "Aponta a câmara ao documento bem direito, pousado numa superfície plana e com boa luz, sem reflexos. Se a data não for reconhecida, podes sempre escrevê-la à mão. O texto é lido no iPhone: a fotografia não é enviada a ninguém.",
+      q3: "Não recebo os lembretes. O que faço?",
+      a3: "Verifica se a opção está ativa em Definições › Lembretes e se as notificações estão permitidas em Definições do iPhone › Notificações › Double step. Os lembretes chegam às 9:00, com a antecedência escolhida para cada prazo. Verifica também se um modo de foco não os está a bloquear.",
+      q4: "Como guardo os meus dados se mudar de iPhone?",
+      a4: "Os teus dados ficam só neste iPhone. Antes de mudar de telemóvel, usa Definições › Cópia de segurança › Exportar cópia de segurança e guarda o ficheiro num lugar seguro; no novo iPhone usa Restaurar a partir da cópia de segurança. Se preferires, podes ativar Incluir na cópia do iCloud/dispositivo na secção Privacidade.",
+      q5: "Uma informação numa ficha está errada ou desatualizada.",
+      a5: "Escreve-nos com o título da ficha: verificamos e corrigimos. As correções chegam com a atualização semanal do catálogo, sem teres de atualizar a app.",
+      q6: "Como mudo o idioma ou o aspeto, ou ativo o Face ID?",
+      a6: "Abre as Definições na app: podes escolher entre 7 idiomas, o aspeto claro ou escuro e o bloqueio com Face ID.",
+      privacyTitle: "Privacidade",
+      privacyText: "O Double step não pede uma conta, não mostra publicidade e não recolhe estatísticas de utilização. Respostas, prazos e fotografias ficam no teu iPhone. O catálogo de fichas é igual para todos: a comparação com o teu perfil é feita no telemóvel, por isso o servidor não sabe quem és.",
+      note: "O Double step dá informações gerais e não substitui aconselhamento jurídico ou fiscal: confirma sempre junto das entidades oficiais.",
+      mailSubject: "Suporte Double step",
+      mailBody: "Olá,\n\n[Escreve aqui a tua pergunta ou descreve o problema]\n\n—\nModelo do iPhone:\nVersão do iOS:\nVersão do Double step:\n",
+      footer: "© {y} Double step · Página de suporte"
+    },
+    lb: {
+      pageTitle: "Double step – Support",
+      back: "Zréck op RenBa Labs", badge: "App-Support",
+      title: "Wéi kënne mir Iech hëllefen?",
+      tagline: "Double step weist Iech d'Rechter, d'Hëllefen an d'Fristen, déi Iech wierklech betreffen, wann Dir tëscht zwee Länner liewt.",
+      contactTitle: "Schreift eis",
+      contactText: "Dir hutt eng Fro, e Problem oder eng Informatioun fonnt, déi korrigéiert muss ginn? Schéckt eis eng E-Mail: mir liesen all Message.",
+      writeBtn: "E-Mail un de Support",
+      copyBtn: "Kopéieren", copied: "Adress kopéiert",
+      response: "Mir äntweren normalerweis bannent 2 Aarbechtsdeeg.",
+      tipsTitle: "Fir Iech méi séier ze hëllefen",
+      tip1: "Gitt Ären iPhone-Modell an d'iOS-Versioun un.",
+      tip2: "Gitt d'Versioun vun Double step un (ënnen an den Astellungen).",
+      tip3: "Wann et ëm eng Kaart geet, gitt hiren Titel un an, wa méiglech, e Screenshot.",
+      faqTitle: "Heefeg Froen",
+      q1: "Firwat gesinn ech eng Kaart net, déi ech erwaart hunn?",
+      a1: "D'App weist just d'Kaarten, déi zu Ären Äntwerte passen. Wann Är Situatioun geännert huet, aktualiséiert se ënner Astellungen › Meng Äntwerten änneren. De Katalog aktualiséiert sech eemol d'Woch eleng; Dir kënnt direkt nokucken ënner Astellungen › Katalog › No Aktualiséierunge sichen.",
+      q2: "D'App liest den Oflafdatum vum Dokument net.",
+      a2: "Haalt d'Dokument riicht, flaach op enger Uewerfläch a bei guddem Liicht, ouni Spigelungen. Wann den Datum net erkannt gëtt, kënnt Dir en ëmmer mat der Hand aginn. Den Text gëtt um iPhone gelies: d'Foto gëtt u kee geschéckt.",
+      q3: "Ech kréie keng Erënnerungen. Wat maachen?",
+      a3: "Kuckt no, ob d'Optioun ënner Astellungen › Erënnerungen aktiv ass an ob d'Notifikatiounen an den iPhone-Astellungen › Notifikatiounen › Double step erlaabt sinn. D'Erënnerunge kommen um 9:00 Auer, mat dem Virlaf, deen Dir fir all Frist gewielt hutt. Kuckt och, ob e Fokus se blockéiert.",
+      q4: "Wéi behalen ech meng Donnéeë, wann ech den iPhone wiesselen?",
+      a4: "Är Donnéeë bleiwen nëmmen op dësem iPhone. Ier Dir den Telefon wiesselt, benotzt Astellungen › Backup › Backup exportéieren a späichert de Fichier op enger sécherer Plaz; um neien iPhone benotzt Dir Vum Backup restauréieren. Wann Dir wëllt, kënnt Dir an der Rubrik Dateschutz Am iCloud-/Apparat-Backup ophuelen aktivéieren.",
+      q5: "Eng Informatioun op enger Kaart ass falsch oder net méi aktuell.",
+      a5: "Schreift eis mam Titel vun der Kaart: mir kucken se no a korrigéieren se. D'Korrekture komme mam wëchentlechen Update vum Katalog, ouni d'App ze aktualiséieren.",
+      q6: "Wéi änneren ech Sprooch oder Ausgesinn, oder aktivéieren ech Face ID?",
+      a6: "Maacht an der App d'Astellungen op: Dir kënnt tëscht 7 Sproochen, hellem oder donkelem Ausgesinn an der Spär mat Face ID wielen.",
+      privacyTitle: "Dateschutz",
+      privacyText: "Double step brauch kee Kont, weist keng Reklamm a sammelt keng Benotzungsstatistiken. Äntwerten, Fristen a Fotoe bleiwen op Ärem iPhone. De Katalog vun de Kaarten ass fir jiddereen d'selwecht: de Vergläich mat Ärem Profil geschitt um Telefon, sou datt de Server net weess, wien Dir sidd.",
+      note: "Double step bitt allgemeng Informatiounen an ersetzt keng juristesch oder steierlech Berodung: kuckt ëmmer bei den offiziellen Instanzen no.",
+      mailSubject: "Double step Support",
+      mailBody: "Moien,\n\n[Schreift hei Är Fro oder beschreift de Problem]\n\n—\niPhone-Modell:\niOS-Versioun:\nDouble-step-Versioun:\n",
+      footer: "© {y} Double step · Support-Säit"
+    }
+  };
+
+  function detectLang() {
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    if (fromUrl && T[fromUrl]) return fromUrl;
+    try { const site = localStorage.getItem("chjai_lang"); if (site && T[site]) return site; } catch (e) {}
+    for (const tag of (navigator.languages || [navigator.language || "en"])) {
+      const code = tag.toLowerCase().split("-")[0];
+      if (T[code]) return code;
+    }
+    return "en";
+  }
+
+  function apply(lang) {
+    const s = T[lang];
+    document.documentElement.lang = lang;
+    document.title = s.pageTitle;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = s[el.dataset.i18n]; });
+    document.getElementById("footer").textContent = s.footer.replace("{y}", new Date().getFullYear());
+    document.getElementById("mailBtn").href =
+      "mailto:" + SUPPORT_EMAIL +
+      "?subject=" + encodeURIComponent(s.mailSubject) +
+      "&body=" + encodeURIComponent(s.mailBody);
+    document.getElementById("lang").value = lang;
+    try { localStorage.setItem("chjai_lang", lang); } catch (e) {}
+  }
+
+  const select = document.getElementById("lang");
+  LANGS.forEach(([code, name]) => select.add(new Option(name, code)));
+  select.addEventListener("change", e => apply(e.target.value));
+  document.getElementById("emailText").textContent = SUPPORT_EMAIL;
+
+  const toast = document.getElementById("toast");
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(SUPPORT_EMAIL); } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById("emailText"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    toast.textContent = T[select.value].copied;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1800);
+  });
+
+  // Animazione allo scroll (come index.html)
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  apply(detectLang());
+</script>
+</body>
+</html>
