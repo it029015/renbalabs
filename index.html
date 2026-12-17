@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chjai SARL-S – iPhone Apps</title>
-<meta name="description" content="Chjai SARL-S – Sviluppo di applicazioni iOS native.">
+<title>RenBa Labs SARL-S – iPhone Apps</title>
+<meta name="description" content="RenBa Labs SARL-S – Sviluppo di applicazioni iOS native.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -18,14 +18,11 @@
   body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
 
-  /* Sfondo animato */
+  /* Sfondo */
   .bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:radial-gradient(600px 400px at 20% 10%,rgba(41,182,255,.18),transparent 70%),
                radial-gradient(500px 500px at 85% 60%,rgba(0,90,255,.16),transparent 70%),
                linear-gradient(180deg,var(--bg),var(--bg2));}
-  .orb{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;
-    background:var(--neon);animation:float 14s ease-in-out infinite}
-  @keyframes float{0%,100%{transform:translate(-10vw,10vh)}50%{transform:translate(60vw,50vh)}}
 
   /* Header */
   header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(2,10,28,.6);border-bottom:1px solid var(--border)}
@@ -39,8 +36,7 @@
 
   /* Hero */
   .hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.2rem}
-  .hero-logo{width:min(560px,90vw);filter:drop-shadow(0 0 40px rgba(41,182,255,.45));animation:pulse 4s ease-in-out infinite}
-  @keyframes pulse{50%{filter:drop-shadow(0 0 70px rgba(41,182,255,.7))}}
+  .hero-logo{width:min(560px,90vw);filter:drop-shadow(0 0 40px rgba(41,182,255,.45))}
   .badge{display:inline-flex;align-items:center;gap:.5rem;margin:2rem 0 1rem;padding:.35rem 1rem;border-radius:99px;border:1px solid var(--border);background:var(--glass);color:var(--neon2);font-size:.9rem}
   h1{font-size:clamp(2rem,5.5vw,3.8rem);font-weight:800;line-height:1.1;max-width:850px;
     background:linear-gradient(90deg,#fff,var(--neon2),var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -82,19 +78,42 @@
   .reveal{opacity:0;transform:translateY(30px);transition:1s ease}
   .reveal.visible{opacity:1;transform:none}
 
-  @media(max-width:720px){.nav ul{display:none}}
+  /* Menu a tendina Supporto */
+  .dropdown{position:relative}
+  .drop-btn{display:inline-flex;align-items:center;gap:.35rem;background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;transition:.2s}
+  .drop-btn:hover,.dropdown.open .drop-btn{color:var(--neon2);text-shadow:0 0 12px var(--neon)}
+  .drop-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+  .dropdown.open .drop-btn svg{transform:rotate(180deg)}
+  .drop-menu{position:absolute;top:calc(100% + .8rem);left:50%;transform:translate(-50%,-6px);min-width:210px;padding:.5rem;
+    background:rgba(4,16,42,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;
+    box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 25px rgba(41,182,255,.18);opacity:0;visibility:hidden;transition:.2s}
+  .dropdown.open .drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .nav ul .drop-menu a{display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;border-radius:10px;color:var(--text)}
+  .nav ul .drop-menu a:hover{background:var(--glass);color:var(--neon2);text-shadow:none}
+  .drop-menu img{width:30px;height:30px;border-radius:8px;border:1px solid var(--border)}
+
+  @media(max-width:720px){.nav ul li:not(.dropdown){display:none}.nav ul{margin-left:auto}.drop-menu{left:auto;right:0;transform:translateY(-6px)}.dropdown.open .drop-menu{transform:none}}
 </style>
 </head>
 <body>
-<div class="bg-glow"></div><div class="orb"></div>
+<div class="bg-glow"></div>
 
 <header>
   <nav class="nav">
-    <a href="#"><img src="logo.png" alt="Chjai"></a>
+    <a href="#"><img src="logo.png" alt="RenBa Labs"></a>
     <ul>
       <li><a href="#services" data-i18n="nav_services"></a></li>
       <li><a href="#process" data-i18n="nav_process"></a></li>
       <li><a href="#contact" data-i18n="nav_contact"></a></li>
+      <li class="dropdown">
+        <button class="drop-btn" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav_support"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="drop-menu" role="menu">
+          <!-- Per aggiungere un'app: copia questa riga e cambia cartella, file, icona e nome -->
+          <a role="menuitem" class="app-link" href="support-ecobyme/support-ecobyme.html"><img src="support-ecobyme/icon.png" alt="">EcoByMe</a>
+          <a role="menuitem" class="app-link" href="support-pantry_peasy/support-pantry_peasy.html"><img src="support-pantry_peasy/icona.png" alt="">Pantry Peasy</a>
+          <a role="menuitem" class="app-link" href="support-double_step/support-double_step.html"><img src="support-double_step/icon.png" alt="">Double step</a>
+        </div>
+      </li>
     </ul>
     <select id="lang" aria-label="Language">
       <option value="it">🇮🇹 IT</option><option value="fr">🇫🇷 FR</option>
@@ -107,7 +126,7 @@
 
 <main>
   <div class="hero">
-    <img class="hero-logo" src="logo.png" alt="Chjai SARL-S">
+    <img class="hero-logo" src="logo.png" alt="RenBa Labs SARL-S">
     <div class="badge"> <span data-i18n="badge"></span></div>
     <h1 data-i18n="hero_title"></h1>
     <p data-i18n="hero_sub"></p>
@@ -147,12 +166,12 @@
 </main>
 
 <footer>
-  © <span id="year"></span> Chjai SARL-S · Luxembourg · <span data-i18n="footer"></span>
+  © <span id="year"></span> RenBa Labs SARL-S · Luxembourg · <span data-i18n="footer"></span>
 </footer>
 
 <script>
 const T = {
- it:{nav_services:"Servizi",nav_process:"Metodo",nav_contact:"Contatti",badge:"App native per iPhone",
+ it:{nav_support:"Supporto",nav_services:"Servizi",nav_process:"Metodo",nav_contact:"Contatti",badge:"App native per iPhone",
   hero_title:"Trasformiamo le idee in app per iPhone",hero_sub:"Progettiamo e sviluppiamo applicazioni iOS native, veloci ed eleganti, pensate per i tuoi utenti.",
   cta_primary:"Parliamo del tuo progetto",cta_secondary:"Scopri i servizi",services_title:"Cosa facciamo",
   s1_t:"Sviluppo iOS nativo",s1_d:"App in Swift e SwiftUI, performanti e conformi alle linee guida Apple.",
@@ -163,7 +182,7 @@ const T = {
   p2_t:"Progettazione",p2_d:"Prototipi e design approvati insieme a te.",p3_t:"Sviluppo",p3_d:"Rilasci frequenti per vedere i progressi.",
   p4_t:"Lancio",p4_d:"Pubblicazione e supporto continuo.",contact_title:"Hai un'idea? Realizziamola.",
   contact_sub:"Scrivici: ti rispondiamo entro 24 ore.",contact_btn:"Scrivici",footer:"Tutti i diritti riservati."},
- en:{nav_services:"Services",nav_process:"Approach",nav_contact:"Contact",badge:"Native iPhone apps",
+ en:{nav_support:"Support",nav_services:"Services",nav_process:"Approach",nav_contact:"Contact",badge:"Native iPhone apps",
   hero_title:"We turn ideas into iPhone apps",hero_sub:"We design and build native iOS applications — fast, elegant and made for your users.",
   cta_primary:"Let's talk about your project",cta_secondary:"Explore our services",services_title:"What we do",
   s1_t:"Native iOS development",s1_d:"Apps built with Swift and SwiftUI, high-performing and aligned with Apple guidelines.",
@@ -174,7 +193,7 @@ const T = {
   p2_t:"Design",p2_d:"Prototypes and designs approved together with you.",p3_t:"Build",p3_d:"Frequent releases so you can see progress.",
   p4_t:"Launch",p4_d:"Publishing and ongoing support.",contact_title:"Got an idea? Let's build it.",
   contact_sub:"Write to us — we reply within 24 hours.",contact_btn:"Contact us",footer:"All rights reserved."},
- fr:{nav_services:"Services",nav_process:"Méthode",nav_contact:"Contact",badge:"Applications iPhone natives",
+ fr:{nav_support:"Assistance",nav_services:"Services",nav_process:"Méthode",nav_contact:"Contact",badge:"Applications iPhone natives",
   hero_title:"Nous transformons vos idées en apps iPhone",hero_sub:"Nous concevons et développons des applications iOS natives, rapides et élégantes, pensées pour vos utilisateurs.",
   cta_primary:"Parlons de votre projet",cta_secondary:"Découvrir nos services",services_title:"Ce que nous faisons",
   s1_t:"Développement iOS natif",s1_d:"Des apps en Swift et SwiftUI, performantes et conformes aux directives d'Apple.",
@@ -185,7 +204,7 @@ const T = {
   p2_t:"Conception",p2_d:"Prototypes et design validés avec vous.",p3_t:"Développement",p3_d:"Des livraisons fréquentes pour suivre l'avancement.",
   p4_t:"Lancement",p4_d:"Publication et accompagnement continu.",contact_title:"Une idée ? Réalisons-la.",
   contact_sub:"Écrivez-nous : réponse sous 24 heures.",contact_btn:"Écrivez-nous",footer:"Tous droits réservés."},
- de:{nav_services:"Leistungen",nav_process:"Methode",nav_contact:"Kontakt",badge:"Native iPhone-Apps",
+ de:{nav_support:"Support",nav_services:"Leistungen",nav_process:"Methode",nav_contact:"Kontakt",badge:"Native iPhone-Apps",
   hero_title:"Wir machen aus Ideen iPhone-Apps",hero_sub:"Wir entwerfen und entwickeln native iOS-Apps – schnell, elegant und für Ihre Nutzer gemacht.",
   cta_primary:"Sprechen wir über Ihr Projekt",cta_secondary:"Leistungen entdecken",services_title:"Was wir tun",
   s1_t:"Native iOS-Entwicklung",s1_d:"Apps mit Swift und SwiftUI, leistungsstark und konform mit Apples Richtlinien.",
@@ -196,7 +215,7 @@ const T = {
   p2_t:"Konzeption",p2_d:"Prototypen und Design, gemeinsam mit Ihnen abgestimmt.",p3_t:"Entwicklung",p3_d:"Häufige Releases, damit Sie den Fortschritt sehen.",
   p4_t:"Launch",p4_d:"Veröffentlichung und laufender Support.",contact_title:"Sie haben eine Idee? Setzen wir sie um.",
   contact_sub:"Schreiben Sie uns – Antwort innerhalb von 24 Stunden.",contact_btn:"Schreiben Sie uns",footer:"Alle Rechte vorbehalten."},
- es:{nav_services:"Servicios",nav_process:"Método",nav_contact:"Contacto",badge:"Apps nativas para iPhone",
+ es:{nav_support:"Soporte",nav_services:"Servicios",nav_process:"Método",nav_contact:"Contacto",badge:"Apps nativas para iPhone",
   hero_title:"Convertimos ideas en apps para iPhone",hero_sub:"Diseñamos y desarrollamos aplicaciones iOS nativas, rápidas y elegantes, pensadas para tus usuarios.",
   cta_primary:"Hablemos de tu proyecto",cta_secondary:"Ver servicios",services_title:"Qué hacemos",
   s1_t:"Desarrollo iOS nativo",s1_d:"Apps en Swift y SwiftUI, de alto rendimiento y conformes a las directrices de Apple.",
@@ -207,7 +226,7 @@ const T = {
   p2_t:"Diseño",p2_d:"Prototipos y diseño aprobados contigo.",p3_t:"Desarrollo",p3_d:"Entregas frecuentes para ver el progreso.",
   p4_t:"Lanzamiento",p4_d:"Publicación y soporte continuo.",contact_title:"¿Tienes una idea? Hagámosla realidad.",
   contact_sub:"Escríbenos: respondemos en 24 horas.",contact_btn:"Escríbenos",footer:"Todos los derechos reservados."},
- pt:{nav_services:"Serviços",nav_process:"Método",nav_contact:"Contacto",badge:"Apps nativas para iPhone",
+ pt:{nav_support:"Suporte",nav_services:"Serviços",nav_process:"Método",nav_contact:"Contacto",badge:"Apps nativas para iPhone",
   hero_title:"Transformamos ideias em apps para iPhone",hero_sub:"Concebemos e desenvolvemos aplicações iOS nativas, rápidas e elegantes, pensadas para os seus utilizadores.",
   cta_primary:"Vamos falar do seu projeto",cta_secondary:"Conhecer os serviços",services_title:"O que fazemos",
   s1_t:"Desenvolvimento iOS nativo",s1_d:"Apps em Swift e SwiftUI, de alto desempenho e conformes às diretrizes da Apple.",
@@ -218,7 +237,7 @@ const T = {
   p2_t:"Conceção",p2_d:"Protótipos e design aprovados consigo.",p3_t:"Desenvolvimento",p3_d:"Entregas frequentes para acompanhar o progresso.",
   p4_t:"Lançamento",p4_d:"Publicação e apoio contínuo.",contact_title:"Tem uma ideia? Vamos concretizá-la.",
   contact_sub:"Escreva-nos: respondemos em 24 horas.",contact_btn:"Escreva-nos",footer:"Todos os direitos reservados."},
- lb:{nav_services:"Servicer",nav_process:"Method",nav_contact:"Kontakt",badge:"Native iPhone-Appen",
+ lb:{nav_support:"Support",nav_services:"Servicer",nav_process:"Method",nav_contact:"Kontakt",badge:"Native iPhone-Appen",
   hero_title:"Mir maachen aus Iddien iPhone-Appen",hero_sub:"Mir designen an entwéckelen native iOS-Applikatiounen – séier, elegant a fir Är Benotzer geduecht.",
   cta_primary:"Schwätze mir iwwer Äre Projet",cta_secondary:"Eis Servicer entdecken",services_title:"Wat mir maachen",
   s1_t:"Native iOS-Entwécklung",s1_d:"Appen a Swift a SwiftUI, performant a konform mat den Apple-Richtlinnen.",
@@ -228,7 +247,7 @@ const T = {
   process_title:"Wéi mir schaffen",p1_t:"Nolauschteren",p1_d:"Mir analyséieren Ziler, Benotzer an Ufuerderungen.",
   p2_t:"Konzeptioun",p2_d:"Prototyppen an Design, zesumme mat Iech validéiert.",p3_t:"Entwécklung",p3_d:"Reegelméisseg Versiounen, fir de Fortschrëtt ze gesinn.",
   p4_t:"Lancement",p4_d:"Publikatioun a kontinuéierleche Support.",contact_title:"Dir hutt eng Iddi? Mir setzen se ëm.",
-  contact_sub:"Schreift eis – mir äntweren bannent 24 Stonnen.",contact_btn:"Schreift eis",footer:"All Rechter reservéiert."}
+  contact_sub:"Schreift eis – mir äntwere bannent 24 Stonnen.",contact_btn:"Schreift eis",footer:"All Rechter reservéiert."}
 };
 
 const sel = document.getElementById('lang');
@@ -243,6 +262,16 @@ let saved = null;
 try{ saved = localStorage.getItem('chjai_lang'); }catch(e){}
 setLang(saved || (navigator.language||'it').slice(0,2));
 sel.addEventListener('change', e=>setLang(e.target.value));
+
+// Menu Supporto: apre/chiude al clic e passa la lingua scelta alla pagina di supporto
+const dd = document.querySelector('.dropdown'), ddBtn = dd.querySelector('.drop-btn');
+function toggleDD(open){ dd.classList.toggle('open', open); ddBtn.setAttribute('aria-expanded', open); }
+ddBtn.addEventListener('click', e=>{ e.stopPropagation(); toggleDD(!dd.classList.contains('open')); });
+document.addEventListener('click', e=>{ if(!dd.contains(e.target)) toggleDD(false); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') toggleDD(false); });
+document.querySelectorAll('.app-link').forEach(a=>a.addEventListener('click', ()=>{
+  const u = new URL(a.getAttribute('href'), location.href); u.searchParams.set('lang', sel.value); a.href = u.href;
+}));
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Animazione allo scroll
